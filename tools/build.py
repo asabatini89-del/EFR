@@ -72,6 +72,9 @@ def build():
     src = (ROOT / 'src/index.html').read_text(encoding='utf-8')
     for lang, cfg in LANGS.items():
         page, missing = translate(src, lang)
+        if lang == 'ar':
+            # keep Latin model names (e.g. "911 GT3 R") in left-to-right order inside Arabic text
+            page = re.sub(r'(?<![A-Za-z0-9\u2066])((?:Porsche )?911(?: [A-Z][A-Za-z0-9]*| \(992\)| R)+)', '\u2066\\1\u2069', page)
         m = META[lang]
         here = PATHS[lang]
         switch = '<nav class="lang" aria-label="Lingua · Language · اللغة">' + ''.join(
