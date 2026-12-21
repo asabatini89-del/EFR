@@ -24,17 +24,6 @@ GitHub Pages, da branch, cartella root. Nessun passaggio di build sul server: le
 
 ## Font EGOSTA Next
 
-Il sito usa EGOSTA Next (Skillyas Studio), un font commerciale. Finché i file non ci sono, il sito usa Archivo.
-
-Per attivarlo, metti i file webfont della licenza in `assets/fonts/`, in formato `.woff2`, con questi nomi:
-
-| Peso | File |
-| --- | --- |
-| Light | `egosta-300.woff2` |
-| Regular | `egosta-400.woff2` |
-| Medium | `egosta-500.woff2` |
-| SemiBold | `egosta-600.woff2` |
-| Bold | `egosta-700.woff2` |
-| ExtraBold / Black | `egosta-800.woff2` |
-
-La versione araba resta in Cairo: EGOSTA, da quanto risulta, non include caratteri arabi.
+Il sito usa EGOSTA Next (Skillyas Studio), con licenza web. I file sono in `assets/fonts/`: `egosta-300.woff2` (Light), `egosta-400.woff2` (Regular), `egosta-700.woff2` (Bold).
+Quando il font è caricato, i titoli vengono ridotti di circa il 20% perché EGOSTA è più larga di Archivo, che resta come riserva.
+La versione araba usa Cairo, perché EGOSTA non ha caratteri arabi.
