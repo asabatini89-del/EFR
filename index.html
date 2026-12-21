@@ -28,13 +28,20 @@ html,body{background:#0a0a0b;color:#f4f2ee}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* EGOSTA Next: put the licensed webfont files in assets/fonts/ (see README). Until then Archivo is used. */
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-300.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Egosta";src:url("assets/fonts/egosta-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+body{font-family:"Egosta","Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 .cond{font-stretch:62%;font-variation-settings:"wdth" 62}
-.disp{font-family:"Archivo";font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.disp{font-family:"Egosta","Archivo";font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
 .mute{color:var(--mute)}
 .num{font-variant-numeric:tabular-nums}
@@ -423,7 +430,7 @@ footer img{height:30px;width:auto}
 [dir=rtl] .hero h1,[dir=rtl] .sec-head h2,[dir=rtl] .path h3,[dir=rtl] .car h3,[dir=rtl] .step h3,[dir=rtl] .corp-intro h2,[dir=rtl] .corp-proof h3,[dir=rtl] .mk-side h2,[dir=rtl] .svc h3,[dir=rtl] .sp-grid .lead h3,[dir=rtl] .ct h2,[dir=rtl] .hero-late p,[dir=rtl] .fmt h3,[dir=rtl] .board b,[dir=rtl] .sp-card h4{font-family:"Cairo",sans-serif;font-weight:900;line-height:1.18}
 [dir=rtl] .hero h1{font-size:clamp(38px,6.6vw,112px)}
 [dir=rtl] .sec-head h2,[dir=rtl] .corp-intro h2,[dir=rtl] .ct h2{font-size:clamp(38px,5.6vw,96px)}
-[dir=rtl] .car h3 small{font-family:"Archivo",sans-serif}
+[dir=rtl] .car h3 small{font-family:"Egosta","Archivo",sans-serif}
 [dir=rtl] .cars-stage,[dir=rtl] .marq{direction:ltr}
 [dir=rtl] .car,[dir=rtl] .cars-top{direction:rtl}
 [dir=rtl] .hero-shade{background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 45%,rgba(10,10,11,.88) 100%),linear-gradient(270deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 60%)}
