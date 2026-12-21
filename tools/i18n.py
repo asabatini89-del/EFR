@@ -335,5 +335,4 @@ TR = [
     ('Endurance GT3', 'GT3 endurance', 'سباقات التحمّل GT3'),
     ('Imola · Misano · Monza · Vallelunga · Mugello', 'Imola · Misano · Monza · Vallelunga · Mugello', 'إيمولا · ميزانو · مونزا · فاليلونغا · موجيلو'),
     ('Scorri per scoprire', 'Scroll to explore', 'مرّر للاستكشاف'),
-    ('Scorri di lato', 'Swipe sideways', 'اسحب جانباً'),
 ]
