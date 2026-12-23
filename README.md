@@ -18,6 +18,16 @@ python3 tools/build.py
 
 Lo script elenca i testi italiani che non hanno ancora una traduzione.
 
+## Sito per i team (`team/`)
+
+Sito separato per ricambi, revisioni e formazione, rivolto agli altri team Porsche. Ha testi, immagini, font e build propri e non dipende dal sito principale: per spostarlo su un dominio suo basta copiare la cartella e cambiare `BASE_URL` in `team/tools/build.py`.
+
+- Struttura e testi italiani: `team/src/index.html`
+- Traduzioni inglese e araba: `team/tools/i18n.py`
+- Rigenerare le pagine: `python3 team/tools/build.py`
+
+Il modulo non invia nulla da solo: prepara il testo della richiesta e apre l'email del visitatore verso info@enricofulgenzi.com.
+
 ## Pubblicazione
 
 GitHub Pages, da branch, cartella root. Nessun passaggio di build sul server: le pagine generate sono già nella repository.
