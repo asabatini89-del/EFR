@@ -39,7 +39,7 @@ npm i three@0.186 esbuild
 npx esbuild team/src/3d/auto3d.js --bundle --minify --format=esm --target=es2022 --outfile=team/assets/auto3d.js
 ```
 
-- Modello da rigenerare: `team/tools/3d/car3d.py` (Blender) e `team/tools/3d/optimize.mjs`
+- Modello da rigenerare: `team/tools/3d/car3d.py` (Blender, circa 2 minuti), `team/tools/3d/optimize.mjs` e `team/tools/3d/ground.py` per l'ombra a terra (`team/assets/auto-ombra.webp`)
 
 Il modulo non invia nulla da solo: prepara il testo della richiesta e apre l'email del visitatore verso info@enricofulgenzi.com.
 

@@ -287,7 +287,7 @@ footer img{height:40px;width:auto}.by{display:flex;align-items:center;gap:14px}.
       <div class="cta"><a class="btn" href="#z-cambio">Scegli che cosa ti serve <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#proposta">La proposta per i team</a></div>
     </div>
   </section>
-  <div class="stage" id="stage" data-js="assets/auto3d.js" data-glb="assets/auto.glb">
+  <div class="stage" id="stage" data-js="assets/auto3d.js" data-glb="assets/auto.glb" data-shadow="assets/auto-ombra.webp">
     <img src="assets/auto-3d.webp" alt="Porsche da competizione con livrea neutra argento" width="1600" height="900" loading="lazy">
     <div class="gl" id="gl" role="img" aria-label="Vettura 3D: trascina per girarla"></div>
     <div class="scrim"></div>
@@ -417,7 +417,7 @@ footer img{height:40px;width:auto}.by{display:flex;align-items:center;gap:14px}.
   const load = async () => {
     try {
       const m = await import(new URL(stage.dataset.js, document.baseURI));
-      api = await m.create($('#gl'), { model: new URL(stage.dataset.glb, document.baseURI).href, onReady: a => { a.onframe = dusk; a.jump(goal); stage.classList.add('ready'); } });
+      api = await m.create($('#gl'), { model: new URL(stage.dataset.glb, document.baseURI).href, shadow: new URL(stage.dataset.shadow, document.baseURI).href, onReady: a => { a.onframe = dusk; a.jump(goal); stage.classList.add('ready'); } });
       if (location.hash === '#debug') window.api3d = api;
     } catch (e) { console.warn('3D non disponibile', e); stage.classList.add('flat'); $('span', tint).hidden = true; $('div', tint).hidden = true; }
   };
