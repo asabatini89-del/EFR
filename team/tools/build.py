@@ -19,7 +19,7 @@ LANGS = {'it': ('IT', '', 'ltr'), 'en': ('EN', 'en/', 'ltr'), 'ar': ('عربي',
 ATTR_RE = re.compile(r'\b(alt|aria-label|placeholder|content|data-add)="([^"]+)"')
 TAG_RE = re.compile(r'(<[^>]+>)')
 MODEL_RE = re.compile(r'(?<![A-Za-z0-9])((?:Porsche )?911(?: GT3 R| Cup| Challenge))')
-KEEP = {'Enrico Fulgenzi Racing', 'info@enricofulgenzi.com', '911 GT3 R', '911 Cup', '911 Challenge', 'IT', 'EN'}
+KEEP = {'Enrico Fulgenzi Racing', 'info@enricofulgenzi.com', '911 GT3 R', '911 Cup', '911 Challenge', '(FREE) Porsche 911 Carrera 4S, Karol Miklas', 'CC BY-SA 4.0', 'IT', 'EN'}
 
 
 def translate(src, lang):
