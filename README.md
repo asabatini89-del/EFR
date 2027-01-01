@@ -20,11 +20,26 @@ Lo script elenca i testi italiani che non hanno ancora una traduzione.
 
 ## Sito per i team (`team/`)
 
-Sito separato per ricambi, revisioni e formazione, rivolto agli altri team Porsche. Ha testi, immagini, font e build propri e non dipende dal sito principale: per spostarlo su un dominio suo basta copiare la cartella e cambiare `BASE_URL` in `team/tools/build.py`.
+Sito separato per ricambi, revisioni e formazione, rivolto agli altri team Porsche. Il marchio EFR compare solo nel piè di pagina ("Un servizio di"). Ha testi, immagini, font e build propri e non dipende dal sito principale: per spostarlo su un dominio suo basta copiare la cartella e cambiare `BASE_URL` in `team/tools/build.py`.
 
 - Struttura e testi italiani: `team/src/index.html`
 - Traduzioni inglese e araba: `team/tools/i18n.py`
 - Rigenerare le pagine: `python3 team/tools/build.py`
+- Scelte di direzione: `team/DIREZIONE.md`
+
+### Vettura 3D
+
+La vettura neutra si apre scorrendo e mostra cambio, motore, ammortizzatori, ricambi e pneumatici. Se il browser non ha WebGL resta l'immagine `team/assets/auto-3d.webp`.
+
+- Modello: `team/assets/auto.glb`, licenza CC BY-SA 4.0 (crediti in `team/assets/LICENZA-auto.txt` e nel piè di pagina, da mantenere)
+- Codice: `team/src/3d/auto3d.js` (inquadrature in `STOPS`, colori in `FINISH`). Dopo una modifica:
+
+```
+npm i three@0.186 esbuild
+npx esbuild team/src/3d/auto3d.js --bundle --minify --format=esm --target=es2022 --outfile=team/assets/auto3d.js
+```
+
+- Modello da rigenerare: `team/tools/3d/car3d.py` (Blender) e `team/tools/3d/optimize.mjs`
 
 Il modulo non invia nulla da solo: prepara il testo della richiesta e apre l'email del visitatore verso info@enricofulgenzi.com.
 
