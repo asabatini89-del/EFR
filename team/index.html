@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Sito per team che corrono con Porsche da competizione: revisione di cambio, motore e ammortizzatori, ricambi ufficiali, pneumatici nuovi e usati. Una vettura 3D con livrea neutra si apre scorrendo e mostra ogni gruppo. Il visitatore compone una richiesta di preventivo. Ci sono anche calcolo delle ore, formazione e tre formule.">
 <meta name="description" content="Revisione di cambio, motore e ammortizzatori, ricambi ufficiali, pneumatici nuovi e usati per i team che corrono con 911 GT3 R, 911 Cup e 911 Challenge, in Europa e nei Paesi del GCC.">
 <meta name="theme-color" content="#f1f0ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d0d0e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f1f0ec' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23df2318'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d0d0e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f1f0ec' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23F7A40F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="it" href="https://asabatini89-del.github.io/EFR/team/">
@@ -21,7 +21,7 @@
 html,body{background:#f1f0ec;color:#0d0d0e}
 @font-face{font-family:"Egosta";src:url("assets/fonts/egosta-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Egosta";src:url("assets/fonts/egosta-700.woff2") format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light;--paper:#f1f0ec;--ink:#0d0d0e;--mute:#55534e;--line:rgba(13,13,14,.16);--acc:#df2318;--white:#fff;
+:root{color-scheme:light;--paper:#f1f0ec;--ink:#0d0d0e;--mute:#55534e;--line:rgba(13,13,14,.16);--acc:#F7A40F;--white:#fff;
   --pad:clamp(20px,4vw,64px);--ease:cubic-bezier(.16,1,.3,1);--head:"Egosta","Archivo",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -32,7 +32,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 ul,ol{list-style:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-::selection{background:var(--acc);color:var(--white)}
+::selection{background:var(--acc);color:#0d0d0e}
 h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:1;text-wrap:balance}
 h2{font-size:clamp(31px,4.5vw,68px)}
 h3{font-size:clamp(20px,1.9vw,28px)}
@@ -40,7 +40,7 @@ h3{font-size:clamp(20px,1.9vw,28px)}
 .lead{font-size:clamp(17px,1.35vw,20px);max-width:56ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 24px;font-weight:700;font-size:16px;line-height:1.2;background:var(--ink);color:var(--paper);border-radius:4px;transition:background .25s,color .25s,transform .4s var(--ease)}
 .btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
-.btn:hover{background:var(--acc);color:var(--white)}
+.btn:hover{background:var(--acc);color:#0d0d0e}
 .btn:hover svg{transform:translateX(4px)}
 .btn:active{transform:scale(.98)}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -53,7 +53,7 @@ h3{font-size:clamp(20px,1.9vw,28px)}
 .nav .logo{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:19px;line-height:1;min-height:44px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .nav .logo svg{width:28px;height:28px;flex:none}
 .nav.night{--paper:#0b0b0d;--ink:#f1f0ec;--mute:#b5b2aa;--line:rgba(255,255,255,.2);color:var(--ink)}.nav.night :focus-visible{outline-color:var(--acc)}
-.nav.night .btn:hover{color:#fff}
+.nav.night .btn:hover{color:#0d0d0e}
 .nav .links{display:flex;gap:28px;font-size:15px;font-weight:600}
 .nav .links a{padding:10px 0;box-shadow:inset 0 0 0 var(--acc);transition:box-shadow .25s}
 .nav .links a:hover{box-shadow:inset 0 -3px 0 var(--acc)}
@@ -107,14 +107,14 @@ h3{font-size:clamp(20px,1.9vw,28px)}
 .pick button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.24);text-align:start;font-weight:600;transition:background .2s,padding .35s var(--ease)}
 .pick button:hover{padding-inline:12px 4px;background:rgba(255,255,255,.1)}
 .pick button::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(#fff,#fff) center/12px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 12px no-repeat;box-shadow:inset 0 0 0 2px #fff;transition:.3s}
-.pick button[aria-pressed=true]{background:var(--acc);color:#fff;padding-inline:12px}
-.pick button[aria-pressed=true]::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23df2318' stroke-width='3.4'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat #fff}
+.pick button[aria-pressed=true]{background:var(--acc);color:#0d0d0e;padding-inline:12px}
+.pick button[aria-pressed=true]::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7A40F' stroke-width='3.4'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat #0d0d0e;box-shadow:none}
 .pick.two{grid-template-columns:1fr 1fr;column-gap:24px}
 .code{grid-template-columns:minmax(0,1fr);gap:8px}.code label{font-weight:600}
 .code div{display:flex;gap:8px}
 .code input{flex:1;min-height:52px;padding:10px 14px;background:rgba(0,0,0,.35);border:2px solid #f1f0ec;border-radius:4px;color:#fff}
 .code input::placeholder{color:#b5b2aa}
-.story .btn{background:#f1f0ec;color:#0d0d0e}.story .btn:hover{background:var(--acc);color:#fff}
+.story .btn{background:#f1f0ec;color:#0d0d0e}.story .btn:hover{background:var(--acc);color:#0d0d0e}
 .seg{display:inline-flex;align-self:flex-start;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);border-radius:4px}
 .seg button{min-height:48px;padding:0 22px;font-weight:700;border-radius:4px}
 .seg button[aria-pressed=true]{background:#f1f0ec;color:#0d0d0e}
@@ -139,7 +139,7 @@ h3{font-size:clamp(20px,1.9vw,28px)}
 
 /* hours */
 .hours{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,100px);align-items:center;border-top:1px solid rgba(255,255,255,.2)}
-.hours .btn{background:var(--acc);color:var(--white)}.hours .btn:hover{background:var(--white);color:var(--ink)}
+.hours .btn{background:var(--acc);color:var(--ink)}.hours .btn:hover{background:var(--white);color:var(--ink)}
 .tog{display:inline-flex;margin:28px 0 8px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);border-radius:4px}
 .tog button{min-height:48px;padding:0 24px;font-weight:700;border-radius:4px}
 .tog button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
@@ -168,15 +168,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .mods b{font-weight:700}.mods span{color:var(--mute)}
 
 /* proposal */
-.prop{background:var(--acc);color:var(--white)}.prop :focus-visible{outline-color:var(--white)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,7vh,72px);border-top:3px solid var(--white)}
+.prop{background:var(--acc)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,7vh,72px);border-top:3px solid var(--ink)}
 .plan{padding:26px clamp(18px,2.2vw,34px) 28px;display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s}
 .plan:first-child{padding-inline-start:0}
-.plan+.plan{border-inline-start:1px solid rgba(255,255,255,.5)}
+.plan+.plan{border-inline-start:1px solid rgba(13,13,14,.4)}
 .plan h3{font-size:clamp(24px,2.3vw,36px)}
 .plan ul{display:grid;gap:10px;margin-bottom:12px}
 .plan li{padding-inline-start:26px;position:relative}
-.plan li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:4px;background:var(--white)}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:4px;background:var(--ink)}
 .plan .who{font-weight:600}
 .plan .btn{margin-top:auto;align-self:flex-start}
 .prop .btn:hover{background:var(--white);color:var(--ink)}
@@ -213,7 +213,7 @@ fieldset{border:0}
 
 .tray{position:fixed;z-index:25;bottom:20px;inset-inline-end:20px;transform:translateY(140%);visibility:hidden;transition:transform .5s var(--ease),visibility .5s;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.35)}
 .tray.on{transform:none;visibility:visible}
-.tray b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;background:var(--acc);color:var(--white);border-radius:14px}
+.tray b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;background:var(--acc);color:var(--ink);border-radius:14px}
 .tray:hover b{background:var(--ink);color:var(--paper)}
 footer{background:var(--ink);color:#bdbab2;padding:34px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-size:15px}
 footer img{height:40px;width:auto}.by{display:flex;align-items:center;gap:14px}.cred{flex-basis:100%}.cred a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
@@ -263,11 +263,11 @@ footer img{height:40px;width:auto}.by{display:flex;align-items:center;gap:14px}.
   .steps{grid-template-columns:1fr 1fr}
   .plans{grid-template-columns:1fr}
   .plan,.plan:first-child{padding:26px 0 30px}
-  .plan+.plan{border-inline-start:0;border-top:1px solid rgba(255,255,255,.5)}
+  .plan+.plan{border-inline-start:0;border-top:1px solid rgba(13,13,14,.4)}
   .plan .btn{align-self:stretch}
   .req .side{position:static}
 }
-@media (max-width:520px){.pick.two{grid-template-columns:minmax(0,1fr)}.steps,form{grid-template-columns:minmax(0,1fr)}.mods li{grid-template-columns:1fr}.lang a{min-width:44px}}
+@media (max-width:520px){.tog{display:flex}.tog button{padding:0 8px;flex:1 1 auto;font-size:15px}.pick.two{grid-template-columns:minmax(0,1fr)}.steps,form{grid-template-columns:minmax(0,1fr)}.mods li{grid-template-columns:1fr}.lang a{min-width:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none!important}}
 </style>
 <noscript><style>.zone,.story{pointer-events:auto}</style></noscript>
@@ -275,7 +275,7 @@ footer img{height:40px;width:auto}.by{display:flex;align-items:center;gap:14px}.
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Ricambi e officina, torna su"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="4.4" fill="#df2318"/></svg><span>Ricambi e officina</span></a>
+  <a class="logo" href="#top" aria-label="Ricambi e officina, torna su"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="4.4" fill="#F7A40F"/></svg><span>Ricambi e officina</span></a>
   <nav class="links" id="links" aria-label="Principale">
     <a href="#z-cambio">Servizi</a><a href="#officina">Officina</a><a href="#formazione">Formazione</a><a href="#proposta">Proposta per i team</a>
   </nav>

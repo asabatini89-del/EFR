@@ -19,9 +19,9 @@ def mat(n,c,m=0,r=.5,e=None,a=1):
 PAINT=mat('m_paint',(.62,.64,.66),.55,.3); BLK=mat('m_black',(.012,.012,.014),.1,.45); CARB=mat('m_carbon',(.02,.02,.023),.25,.34)
 GLS=mat('m_glass',(.01,.012,.015),.0,.05); LENS=mat('m_lens',(.5,.55,.6),0,.03,a=.22); LAMP=mat('m_lamp',(.35,.36,.38),.8,.25); LED=mat('m_led',(1,1,1),0,.4,(1,1,1))
 RED=mat('m_red',(.25,.01,.01),0,.3,(1,.03,.02)); TYRE=mat('m_tyre',(.018,.018,.019),0,.82); MARK=mat('m_mark',(.85,.85,.85),0,.6)
-RIM=mat('m_rim',(.10,.105,.115),.85,.32); NUT=mat('m_nut',(.8,.02,.015),.6,.3); DISC=mat('m_disc',(.45,.45,.47),.95,.34); CAL=mat('m_caliper',(.05,.05,.055),.5,.4)
+RIM=mat('m_rim',(.10,.105,.115),.85,.32); NUT=mat('m_nut',(.93,.37,.005),.6,.3); DISC=mat('m_disc',(.45,.45,.47),.95,.34); CAL=mat('m_caliper',(.05,.05,.055),.5,.4)
 ALU=mat('m_alu',(.60,.61,.63),.9,.38); ALD=mat('m_alud',(.28,.29,.31),.85,.45); STEEL=mat('m_steel',(.5,.47,.43),.95,.28); HOSE=mat('m_hose',(.02,.02,.022),0,.6)
-SPR=mat('m_spring',(.78,.02,.015),.2,.35); GOLD=mat('m_gold',(.75,.52,.2),.9,.3)
+SPR=mat('m_spring',(.93,.37,.005),.2,.35); GOLD=mat('m_gold',(.75,.52,.2),.9,.3)
 # ---------- helpers
 def obj(name,verts,faces,m,parent=None,smooth=True,uv=None):
     me=bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in verts],[],faces); me.materials.append(m)
