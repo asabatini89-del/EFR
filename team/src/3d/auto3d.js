@@ -101,7 +101,7 @@ export async function create(el, { onReady, model }) {
             .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${isP ? 'metalnessFactor*=1.-gB;' : ''}`)
             .replace('#include <opaque_fragment>', `
               float fz=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.2);
-              outgoingLight=mix(outgoingLight,outgoingLight*.10+vec3(.018),uD); outgoingLight+=vec3(1.,.07,.04)*uG*(.05+fz*.9);
+              outgoingLight=mix(outgoingLight,outgoingLight*.10+vec3(.018),uD); outgoingLight+=vec3(1.,.42,.03)*uG*(.05+fz*.9);
               ${isP ? 'if(uX>.001 && !gl_FrontFacing) discard;' : ''}
               diffuseColor.a*=mix(1.,${isP ? 'fz*.30+.010+st*.022' : 'fz*.17+.008'},uX); outgoingLight=mix(outgoingLight,vec3(.50,.55,.63),uX*.85);
               #include <opaque_fragment>`);
@@ -124,7 +124,7 @@ export async function create(el, { onReady, model }) {
   shadow.position.y = .002; shadow.renderOrder = -1;
 
   /* speed streaks */
-  const streaks = new THREE.Group(), sm = [new THREE.MeshBasicMaterial({ color: 0x0d0d0e, transparent: true, toneMapped: false }), new THREE.MeshBasicMaterial({ color: 0xe1251b, transparent: true, toneMapped: false })];
+  const streaks = new THREE.Group(), sm = [new THREE.MeshBasicMaterial({ color: 0x0d0d0e, transparent: true, toneMapped: false }), new THREE.MeshBasicMaterial({ color: 0xf7a40f, transparent: true, toneMapped: false })];
   for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.012, .012, 1.4 + (i * 37 % 10) / 5), sm[i % 3 ? 0 : 1]); m.position.set((i % 2 ? 1 : -1) * (1.15 + (i * 53 % 10) / 9), .12 + (i * 29 % 11) / 10, (i * 71 % 17) - 8); streaks.add(m); }
   scene.add(streaks); streaks.visible = false;
 
