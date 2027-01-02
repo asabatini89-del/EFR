@@ -1,4 +1,4 @@
-/* Scroll player for the pre-rendered car. Same interface as auto3d.js, no 3D model and no library in the page.
+/* Scroll player for the pre-rendered car. No 3D model and no library in the page.
    Frames: tools/3d/sequenza.py, then tools/3d/impacchetta.py. */
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => t * t * (3 - 2 * t);
 /* o = sideways offset on wide screens, d = camera distance, e = exploded view (see sequenza.py) */

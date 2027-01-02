@@ -1,7 +1,7 @@
 """Render the scroll sequence of the team site as pre-rendered frames (Blender Cycles).
 The 3D model itself is never published: only these images are.
   python sequenza.py car.glb outdir [--n 16] [--w 1600] [--spp 48] [--part 0/4] [--only main|turn|used|in] [--turn 36] [--arrive 20]
-The model needs one root object "car" with the groups used in auto3d.js:
+The model needs one root object "car" with these groups:
 shell wing splitter frame engine gearbox, and wheel/brake/damper/arm + FL FR RL RR.
 Output: f000.png.. (main path), t00.png.. (turntable at stop 0), u.png (used tyre), i00.png.. (arrival), each with m_*.png = paint mask."""
 import sys, math, os, argparse, bpy
@@ -11,17 +11,23 @@ for k, v in dict(n=16, w=1600, spp=48, turn=36, arrive=20).items(): A.add_argume
 A.add_argument('--part', default='0/1'); A.add_argument('--only', default=''); A = A.parse_args()
 pi, pn = map(int, A.part.split('/')); os.makedirs(A.out, exist_ok=True)
 
-# same stops as auto3d.js: target (x, up, front), azimuth, height, distance, x-ray, exploded, wheel out, group in focus
+# stops: target (x, up, front), azimuth, height, distance, x-ray, exploded, wheel out, group in focus
 STOPS = [((0, .56, 0), -58, 9, 7.9, 0, 0, 0, ''), ((0, .34, -1.0), -108, 30, 3.7, 1, 0, 0, 'gearbox'), ((0, .42, -1.62), -206, 21, 3.1, 1, 0, 0, 'engine'),
          ((-.45, .46, 1.22), -52, 13, 3.1, 1, 0, 0, 'damper'), ((0, .80, 0), -128, 20, 11.6, 0, 1, 0, ''), ((-1.25, .40, 1.28), -62, 5, 3.7, 0, 0, 1, 'wheelFR')]
 MARGIN = 1.16          # wider than the page needs, so the player can crop for phones
 LOOK = {  # colour, metallic, roughness, coat
-    'm_paint': ((.42, .43, .445), .8, .28, 1), 'm_glass': ((.004, .005, .006), 0, .03, 1), 'm_black': ((.01, .01, .011), 0, .4, .2), 'm_carbon': ((.012, .012, .013), 0, .3, 1),
-    'm_rim': ((.05, .048, .046), .9, .3, 0), 'm_tyre': ((.012, .012, .012), 0, .75, 0)}
+    'm_paint': ((.38, .387, .40), .8, .32, 1), 'm_black': ((.008, .008, .009), 0, .45, 0), 'm_carbon': ((.012, .012, .013), 0, .38, .4),
+    'm_rim': ((.15, .145, .14), .9, .34, 0), 'm_tyre': ((.012, .012, .012), 0, .75, 0)}
+GLASS = {'m_glass': (.55, .58, .60), 'm_clear': (.80, .83, .84), 'm_lens': (.93, .94, .95)}  # tint of what is seen through
 bl = lambda p: Vector((p[0], -p[2], p[1]))
 lerp = lambda a, b, t: a + (b - a) * t
 
-bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=A.src); S = bpy.context.scene
+if A.src.endswith('.blend'): bpy.ops.wm.open_mainfile(filepath=A.src)
+else: bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=A.src)
+S = bpy.context.scene
+for o in list(bpy.data.objects):
+    if o.type in ('LIGHT', 'CAMERA'): bpy.data.objects.remove(o)
+for o in bpy.data.objects['car'].children: o.rotation_mode = 'QUATERNION'
 G = {o.name: o for o in bpy.data.objects['car'].children}; HOME = {n: (o.location.copy(), o.rotation_quaternion.copy()) for n, o in G.items()}
 MATS = []
 def dress(m, group):
@@ -32,12 +38,16 @@ def dress(m, group):
         for s in ('Base Color', 'Roughness', 'Metallic'):
             for l in list(b[s].links): t.links.remove(l)
         b['Base Color'].default_value = (*c, 1); b['Metallic'].default_value = me; b['Roughness'].default_value = r; b['Coat Weight'].default_value = cc; b['Coat Roughness'].default_value = .03
+    if base in ('m_black', 'm_hole'): b['Specular IOR Level'].default_value = .22
     if base in ('m_red', 'm_led'): b['Emission Strength'].default_value = 9 if base == 'm_red' else 5
     out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); src = out.inputs[0].links[0].from_socket
     def node(k, **v):
         n = N.new(k)
         for a, x in v.items(): n.inputs[a].default_value = x
         return n
+    if base in GLASS:
+        tr = node('ShaderNodeBsdfTransparent', Color=(*GLASS[base], 1)); gl = node('ShaderNodeBsdfGlossy', Roughness=.02); fw = node('ShaderNodeLayerWeight', Blend=.5); fp = N.new('ShaderNodeMath'); fp.operation = 'POWER'; fp.inputs[1].default_value = 4; fr = N.new('ShaderNodeMath'); fr.operation = 'MULTIPLY_ADD'; fr.inputs[1].default_value = .9; fr.inputs[2].default_value = .05; t.links.new(fw.outputs['Facing'], fp.inputs[0]); t.links.new(fp.outputs[0], fr.inputs[0]); ms = N.new('ShaderNodeMixShader')
+        t.links.new(fr.outputs[0], ms.inputs[0]); t.links.new(tr.outputs[0], ms.inputs[1]); t.links.new(gl.outputs[0], ms.inputs[2]); src = ms.outputs[0]
     def mix(a, c):
         n = N.new('ShaderNodeMixShader'); n.inputs[0].default_value = 0; t.links.new(a, n.inputs[1]); t.links.new(c, n.inputs[2]); return n
     dark = node('ShaderNodeBsdfDiffuse', Color=(.012, .012, .014, 1)); D = mix(src, dark.outputs[0])
@@ -51,7 +61,9 @@ for n, g in G.items():
     for o in [g] + list(g.children_recursive):
         if o.type != 'MESH': continue
         o.data = o.data.copy()
-        for i, m in enumerate(o.data.materials): o.data.materials[i] = seen.setdefault(m.name, None) or seen.__setitem__(m.name, dress(m, kk)) or seen[m.name]
+        for i, m in enumerate(o.data.materials): o.data.materials[i] = seen.setdefault(m.name, None) or seen.__setitem__(m.name, dress(m, 'body' if n == 'frame' and m.name != 'm_cage' else kk)) or seen[m.name]   # the cabin turns see-through with the body, the cage stays
+
+BODY = [(o, o.name.split('.')[0] in ('vh', 'mh', 'mv', 'lh', 'dt', 'mmesh', 'vmesh')) for n in ('shell', 'wing', 'splitter') for o in G[n].children_recursive if o.type == 'MESH']
 
 def aim(o, t): o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (Vector(t) - o.location).to_track_quat('-Z', 'Y')
 def area(p, sx, sy, e, t=(0, 0, .5)):
@@ -76,6 +88,7 @@ def pose(p, turn=0, z=0):
     for n, o in G.items():
         if n.startswith('wheel'): o.rotation_quaternion = o.rotation_quaternion @ Quaternion((1, 0, 0), (z / .333 + p * 2.4) * (1 if n.endswith('L') else -1))
         o.location.y -= z
+    for o, small in BODY: o.visible_shadow = o.visible_diffuse = o.visible_glossy = x < .5; o.hide_render = small and x > .5   # see-through body: no shadows, no tiny parts (much faster)
     w8 = lambda *f: (1 - k if fa in f else 0) + (k if fb in f else 0)
     wx, gx, anyf = w8('damper', 'gearbox'), w8('gearbox'), w8('gearbox', 'engine', 'damper')
     for g, X, D, M in MATS:

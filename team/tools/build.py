@@ -7,6 +7,7 @@ The folder is self-contained: to move the site to its own domain, copy it and ch
 """
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -61,6 +62,7 @@ def translate(src, lang):
 
 
 def build():
+    shutil.copyfile(ROOT / 'src/3d/sequenza.js', ROOT / 'assets/sequenza.js')
     src = (ROOT / 'src/index.html').read_text(encoding='utf-8')
     for lang, (_, path, direction) in LANGS.items():
         page, missing = translate(src, lang)

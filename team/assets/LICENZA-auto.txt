@@ -1,8 +1,6 @@
-auto.glb, auto-3d.webp, auto-ombra.webp
+auto-3d.webp e i fotogrammi in auto-seq/
 Elaborazione di "(FREE) Porsche 911 Carrera 4S" di Karol Miklas
 https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf
 Licenza: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
-Modifiche: marchi e targhe tolti, frontale e coda rifatti, prese d'aria e sfoghi, fanale a tutta larghezza, fari, carreggiate, ruote, ala, splitter, estrattore, ombreggiatura, livrea, motore, cambio, ammortizzatori e telaio aggiunti.
-Anche il modello modificato resta sotto CC BY-SA 4.0.
-
-auto3d.js include three.js, licenza MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE
+Modifiche: carrozzeria riproporzionata sulla 911 Cup 2026, frontale, cofano, parafanghi, fari, finestrini, specchietti e coda rifatti, ruote, freni, ala, splitter, estrattore, abitacolo, motore, cambio, ammortizzatori e telaio aggiunti, marchi e targhe tolti.
+Anche le immagini ottenute dal modello modificato restano sotto CC BY-SA 4.0.

@@ -8,13 +8,16 @@ A = argparse.ArgumentParser(); A.add_argument('src'); A.add_argument('out')
 for k, v in dict(n=16, turn=36, arrive=20, q=80).items(): A.add_argument('--' + k, type=int, default=v)
 A.add_argument('--sizes', default='1600,1100'); A = A.parse_args(); SZ = [int(x) for x in A.sizes.split(',')]
 XRAY = [0, 1, 1, 1, 0, 0]
+NIGHT = np.array([11, 11, 13.])   # page colour once the car opens up: see mix() in src/index.html
 def one(f):
     n = os.path.basename(f)[:-4]; im = np.asarray(Image.open(f).convert('RGBA')).astype(float); h, w = im.shape[:2]
     # soft edges, so a close-up never shows the border of its picture
     ramp = lambda k, e: np.clip(np.minimum(np.arange(k), np.arange(k)[::-1]) / (k * e), 0, 1) ** 1.5
     im[..., 3] *= np.minimum(1, ramp(w, .09)[None, :] * ramp(h, .07)[:, None]); x = 0
     if n[0] == 'f': p = int(n[1:]) / A.n; i = min(len(XRAY) - 2, int(p)); k = p - i; k = k * k * (3 - 2 * k); x = XRAY[i] + (XRAY[i + 1] - XRAY[i]) * k
-    im = Image.fromarray(im.round().astype('uint8'), 'RGBA'); tot = 0
+    if n == 'u' or n[0] == 'f' and int(n[1:]) / A.n >= .68:   # the page is fully dark here: no transparency needed, files are much smaller
+        a = im[..., 3:] / 255; im = im[..., :3] * a + NIGHT * (1 - a)
+    im = Image.fromarray(im.round().astype('uint8')); tot = 0
     m = np.asarray(Image.open(f'{A.src}/m_{n}.png').convert('L')).astype(float) * (1 - x); has = m.max() > 12
     for s in SZ:
         d = f'{A.out}/{s}'; im.resize((s, s * 5 // 8), Image.LANCZOS).save(f'{d}/{n}.webp', quality=A.q, method=6, alpha_quality=80); tot += os.path.getsize(f'{d}/{n}.webp')
