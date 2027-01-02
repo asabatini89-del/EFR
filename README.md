@@ -52,3 +52,13 @@ GitHub Pages, da branch, cartella root. Nessun passaggio di build sul server: le
 Il sito usa EGOSTA Next (Skillyas Studio), con licenza web. I file sono in `assets/fonts/`: `egosta-300.woff2` (Light), `egosta-400.woff2` (Regular), `egosta-700.woff2` (Bold).
 Quando il font è caricato, i titoli vengono ridotti di circa il 20% perché EGOSTA è più larga di Archivo, che resta come riserva.
 La versione araba usa Cairo, perché EGOSTA non ha caratteri arabi.
+
+### Vettura: sequenza pre-renderizzata (pronta, non ancora usata dalla pagina)
+
+Per usare un modello acquistato senza pubblicarlo: sul sito vanno solo le immagini.
+
+1. `python team/tools/3d/sequenza.py vettura.glb cartella` rende i fotogrammi con Blender Cycles (`--part 0/4` divide il lavoro).
+2. `python team/tools/3d/impacchetta.py cartella team/assets/auto-seq` crea i WebP in due misure, le maschere per i colori e `seq.json`.
+3. Nella pagina `team/src/3d/sequenza.js` prende il posto di `auto3d.js`: stessa interfaccia, in più serve `base` (indirizzo della cartella). Togliere il precaricamento di `auto.glb`.
+
+Il file del modello acquistato non va mai messo in questo repository, che è pubblico.
