@@ -27,19 +27,18 @@ Sito separato per ricambi, revisioni e formazione, rivolto agli altri team Porsc
 - Rigenerare le pagine: `python3 team/tools/build.py`
 - Scelte di direzione: `team/DIREZIONE.md`
 
-### Vettura 3D
+### Vettura
 
-La vettura neutra si apre scorrendo e mostra cambio, motore, ammortizzatori, ricambi e pneumatici. Se il browser non ha WebGL resta l'immagine `team/assets/auto-3d.webp`.
+La 911 Cup 2026 in livrea neutra si apre scorrendo e mostra cambio, motore, ammortizzatori, ricambi e pneumatici. Sono fotogrammi pre-renderizzati: il modello 3D non viene pubblicato. Senza JavaScript, o se i fotogrammi non si caricano, resta l'immagine `team/assets/auto-3d.webp`.
 
-- Modello: `team/assets/auto.glb`, licenza CC BY-SA 4.0 (crediti in `team/assets/LICENZA-auto.txt` e nel piè di pagina, da mantenere)
-- Codice: `team/src/3d/auto3d.js` (inquadrature in `STOPS`, colori in `FINISH`). Dopo una modifica:
+- Fotogrammi: `team/assets/auto-seq/`. Lettore: `team/src/3d/sequenza.js`, copiato in `team/assets/` da `build.py`
+- Modello: `team/tools/3d/cup/`, script Blender da lanciare in quella cartella nell'ordine `base.py`, `f1.py` ... `f6.py`. Le misure (`obs.py`, `ba.json`) vengono dalle foto della vettura vera. Le foto e i file `.blend` non stanno nella repository, che è pubblica
+- Carrozzeria di partenza con licenza CC BY-SA 4.0: crediti in `team/assets/LICENZA-auto.txt` e nel piè di pagina, da mantenere
 
-```
-npm i three@0.186 esbuild
-npx esbuild team/src/3d/auto3d.js --bundle --minify --format=esm --target=es2022 --outfile=team/assets/auto3d.js
-```
+Per rifare i fotogrammi (circa un'ora):
 
-- Modello da rigenerare: `team/tools/3d/car3d.py` (Blender) e `team/tools/3d/optimize.mjs`
+1. `python team/tools/3d/sequenza.py cup.blend cartella --n 12 --w 1440 --spp 12 --turn 24 --arrive 14` (`--part 0/2` divide il lavoro, riparte da dove si era fermato)
+2. `python team/tools/3d/impacchetta.py cartella team/assets/auto-seq --n 12 --turn 24 --arrive 14 --sizes 1440,800 --q 74`
 
 Il modulo non invia nulla da solo: prepara il testo della richiesta e apre l'email del visitatore verso info@enricofulgenzi.com.
 

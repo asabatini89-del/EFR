@@ -10,4 +10,6 @@ MOVIMENTO: la vettura arriva in velocità, diventa trasparente, si scompone; tra
 STRUTTURA: apertura, cambio, motore, ammortizzatori, ricambi ufficiali, pneumatici, officina, ore, formazione, proposta, richiesta.
 DA EVITARE: loghi di sponsor, livrea EFR, prezzi, scorte e tempi non confermati.
 
+VETTURA, revisione del 1 gennaio 2027: l'utente chiede una resa più vicina alla 911 Cup vera e sceglie di migliorare il modello attuale senza acquisti. Frontale, coda, sfoghi e fari sono modellati sulle sue foto; luci da studio con fasce lunghe.
+
 Ipotesi da confermare: nome generico "Ricambi e officina", uso consigliato dei pneumatici usati (test e prove libere), formule, passaggi dell'officina.
